@@ -429,22 +429,22 @@ Use clean Flutter architecture.
 Recommended structure:
 
 lib/
-  main.dart
-  app.dart
-  core/
-    theme/
-    constants/
-    widgets/
-  features/
-    sounds/
-    timer/
-    quote/
-    my/
-    premium/
-    notification/
-  data/
-    models/
-    mock/
+main.dart
+app.dart
+core/
+theme/
+constants/
+widgets/
+features/
+sounds/
+timer/
+quote/
+my/
+premium/
+notification/
+data/
+models/
+mock/
 
 Keep files small and readable.
 
@@ -525,3 +525,54 @@ Use clean TODO comments where real integration is needed.
 Create or refactor the Flutter app according to this AGENTS.md.
 
 The result should be a polished prototype that looks close to a premium App Store product.
+
+## Design Workflow
+
+- Use the installed frontend-design skill
+  for all UI design and redesign tasks.
+- Read DESIGN.md before modifying UI.
+- Preserve the Midnight Room brand identity.
+- Create an intentional design plan before
+  implementing changes.
+- Avoid generic AI-generated UI patterns,
+  excessive gradients, decorative cards,
+  and unnecessary visual elements.
+- Review rendered screenshots after implementation.
+
+## Player Requirements
+
+- Provide three playback durations:
+  - 30 minutes
+  - 60 minutes
+  - 120 minutes
+- Display the remaining playback time.
+- Support Play, Pause, Resume, and Stop.
+- Stop must reset the playback timer.
+- Automatically stop playback when time expires.
+- Apply a gentle fade-out before automatic stop.
+- Prevent duplicate audio playback and timers.
+- Maintain synchronization between playback
+  state and timer state.
+- Preserve existing background audio behavior.
+- Handle app lifecycle changes correctly.
+
+## Visual Design
+
+- Create a premium, calming nighttime atmosphere.
+- Use refined typography, generous spacing,
+  warm muted accents, and deep midnight colors.
+- Use a distinctive display font for titles
+  and a readable sans-serif font for controls.
+- Keep playback controls intuitive and accessible.
+- Use licensed fonts suitable for commercial use.
+- Maintain visual consistency across screens.
+
+## Implementation Rules
+
+- Inspect the current architecture before editing.
+- Reuse the existing audio engine and assets.
+- Do not replace the existing framework.
+- Avoid unrelated changes.
+- Test playback, pause, resume, stop,
+  timer expiration, and app lifecycle behavior.
+- Run existing tests and build checks.

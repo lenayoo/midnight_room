@@ -70,6 +70,19 @@ class _MyScreenState extends State<MyScreen>
     final AppLocalizations l10n = context.l10n;
     final TextTheme textTheme = Theme.of(context).textTheme;
 
+    final bodyStyle = textTheme.bodyLarge?.copyWith(
+      color: AppColors.moonWhite,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      height: 1.65,
+    );
+    const reflectionStart = 0.4;
+    const reflectionEnd = 0.58;
+    const closingStart = 0.62;
+    final revealPerCharacter =
+        (reflectionEnd - reflectionStart) /
+        l10n.myScreenReflection.characters.length;
+
     return ColoredBox(
       color: Colors.black,
       child: Stack(
@@ -99,7 +112,7 @@ class _MyScreenState extends State<MyScreen>
                               textTheme.displayMedium?.copyWith(
                                 color: AppColors.moonWhite,
                                 fontWeight: FontWeight.w600,
-                                fontSize: 50,
+                                fontSize: 46,
                                 height: 0.95,
                                 letterSpacing: -0.2,
                               ),
@@ -118,16 +131,9 @@ class _MyScreenState extends State<MyScreen>
                             progress: progress,
                             start: 0.14,
                             end: 0.32,
-                            style: textTheme.bodyLarge?.copyWith(
-                              color: AppColors.moonWhite.withValues(
-                                alpha: 0.88,
-                              ),
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              height: 1.65,
-                            ),
+                            style: bodyStyle,
                           ),
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 22),
                           SoftRevealText(
                             text: l10n.calmYourMindLabel,
                             progress: progress,
@@ -138,38 +144,28 @@ class _MyScreenState extends State<MyScreen>
                                 alpha: 0.92,
                               ),
                               fontWeight: FontWeight.w600,
-                              fontSize: 24,
+                              fontSize: 22,
                               height: 1.2,
                             ),
                           ),
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 22),
                           SoftRevealText(
                             text: l10n.myScreenReflection,
                             progress: progress,
-                            start: 0.4,
-                            end: 0.58,
-                            style: textTheme.bodyLarge?.copyWith(
-                              color: AppColors.moonWhite.withValues(
-                                alpha: 0.72,
-                              ),
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              height: 1.65,
-                            ),
+                            start: reflectionStart,
+                            end: reflectionEnd,
+                            style: bodyStyle,
                           ),
-                          const SizedBox(height: 40),
+                          const SizedBox(height: 22),
                           SoftRevealText(
                             text: l10n.justBreatheLabel,
                             progress: progress,
-                            start: 0.64,
-                            end: 1,
-                            style: textTheme.headlineMedium?.copyWith(
-                              color: AppColors.warmBeige,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 34,
-                              height: 1.0,
-                              letterSpacing: 0.3,
-                            ),
+                            start: closingStart,
+                            end:
+                                closingStart +
+                                revealPerCharacter *
+                                    l10n.justBreatheLabel.characters.length,
+                            style: bodyStyle,
                           ),
                         ],
                       );

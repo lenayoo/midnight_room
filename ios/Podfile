@@ -1,4 +1,4 @@
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -38,5 +38,18 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+  end
+
+  # Xcode 27 requires iOS 15+ for simulators. Keep the device minimum unchanged.
+  simulator_key = 'IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]'
+  simulator_minimum = Gem::Version.new('15.0')
+  ([installer.pods_project] + installer.pods_project.targets).each do |project_or_target|
+    project_or_target.build_configurations.each do |config|
+      settings = config.build_settings
+      specified = [settings['IPHONEOS_DEPLOYMENT_TARGET'], settings[simulator_key]].map do |value|
+        Gem::Version.new(value.to_s) if value.to_s.match?(/\A\d+(?:\.\d+)*\z/)
+      end.compact
+      settings[simulator_key] = ([simulator_minimum] + specified).max.to_s
+    end
   end
 end

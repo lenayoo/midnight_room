@@ -219,7 +219,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('my screen keeps Just breathe in Korean locale', (
+  testWidgets('my screen shows the Korean breathing prompt', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -236,7 +236,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 700));
 
-    expect(find.text('Just breathe'), findsOneWidget);
+    expect(find.text('지금 당신의 그 생각을 멈추고 호흡하며\n지금 이 순간에 존재하세요.'), findsOneWidget);
   });
 
   testWidgets('sounds screen switches labels for Korean locale', (

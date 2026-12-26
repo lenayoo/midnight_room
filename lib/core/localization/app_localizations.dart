@@ -565,6 +565,27 @@ class AppLocalizations {
     }
   }
 
+  String get resumeLabel => switch (_languageCode) {
+    'ja' => '再開',
+    'ko' => '이어 듣기',
+    _ => 'Resume',
+  };
+  String get stopLabel => switch (_languageCode) {
+    'ja' => '停止',
+    'ko' => '정지',
+    _ => 'Stop',
+  };
+  String minutesLabel(int value) => switch (_languageCode) {
+    'ja' => '$value分',
+    'ko' => '$value분',
+    _ => '$value min',
+  };
+  String remainingLabel(String value) => switch (_languageCode) {
+    'ja' => '残り $value',
+    'ko' => '$value 남음',
+    _ => '$value left',
+  };
+
   String get playLabel {
     switch (_languageCode) {
       case 'ja':
@@ -669,7 +690,7 @@ class AppLocalizations {
       case 'ja':
         return 'ゆっくり呼吸を整え、静かにただ居られる小さな夜の部屋です。';
       case 'ko':
-        return '천천히 숨을 고르고 조용히 머물 수 있는 작은 밤의 방이에요.';
+        return '천천히 숨을 고르고 조용히\n머물 수 있는 작은 밤의 방이에요.';
       default:
         return 'A little room where you can slow down, breathe deeply, and simply be.';
     }
@@ -691,13 +712,16 @@ class AppLocalizations {
       case 'ja':
         return 'ひとつひとつの呼吸も歩みも、毎日をやさしく満たしていきます。';
       case 'ko':
-        return '모든 숨과 걸음, 그리고 하루하루가 당신의 삶을 다정하게 채워 갑니다.';
+        return '모든 숨과 걸음, 그리고 하루하루가\n당신의 삶을 다정하게 채워 갑니다.';
       default:
         return 'Every breath, every step, and every day is part of celebrating your life.';
     }
   }
 
   String get justBreatheLabel {
+    if (_languageCode == 'ko') {
+      return '지금 당신의 그 생각을 멈추고 호흡하며\n지금 이 순간에 존재하세요.';
+    }
     return 'Just breathe';
   }
 }
